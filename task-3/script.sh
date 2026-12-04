@@ -1,6 +1,6 @@
 #!/bin/bash
 
-count=$(grep "login FAILED" auth.log |wc -l)
+count=$(grep -c "login FAILED" auth.log)
 echo "Failed logins: $count"
 
 if [[ $count  -gt 3 ]]; then
